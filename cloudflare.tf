@@ -23,6 +23,14 @@ resource "cloudflare_workers_custom_domain" "site" {
   service    = "mergefloor-site"
 }
 
+# The hosted version. The repository mergefloor deploys the code of this Worker.
+resource "cloudflare_workers_custom_domain" "app" {
+  account_id = local.account_id
+  zone_id    = local.zone_id
+  hostname   = "app.mergefloor.com"
+  service    = "mergefloor-app"
+}
+
 # The domain sends no email. These records tell mail servers to refuse mail that uses its name.
 resource "cloudflare_dns_record" "no_mail" {
   for_each = {
