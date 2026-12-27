@@ -5,7 +5,7 @@ All infrastructure of [MergeFloor](https://github.com/mergefloor/mergefloor), in
 | File | What it holds |
 |---|---|
 | `github.tf` | The repositories, their settings and their merge rules |
-| `cloudflare.tf` | The domains of the site, DNS records, and the bucket for the state |
+| `cloudflare.tf` | The domains of the site and of the hosted app, DNS records, and the bucket for the state |
 
 ## How a change works
 
