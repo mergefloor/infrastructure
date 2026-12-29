@@ -31,6 +31,14 @@ resource "cloudflare_workers_custom_domain" "app" {
   service    = "mergefloor-app"
 }
 
+# The claims service. On this public domain its internal routes must answer 404.
+resource "cloudflare_workers_custom_domain" "claims" {
+  account_id = local.account_id
+  zone_id    = local.zone_id
+  hostname   = "claims.mergefloor.com"
+  service    = "mergefloor-claims"
+}
+
 # The domain sends no email. These records tell mail servers to refuse mail that uses its name.
 resource "cloudflare_dns_record" "no_mail" {
   for_each = {
